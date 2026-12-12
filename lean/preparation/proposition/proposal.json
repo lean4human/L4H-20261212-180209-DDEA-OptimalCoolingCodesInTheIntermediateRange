@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,t,w$ be positive integers such that\n\n$$\nw\\ge 8,\\qquad w-3\\le t<(w-3)\\left\\lfloor\\frac{w-2}{3}\\right\\rfloor-1,\\qquad n\\ge t+w.\n$$",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ (n t w : ℕ), 8 ≤ w → w - 3 ≤ t →\n      t < (w - 3) * ((w - 2) / 3) - 1 → t + w ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Represent a binary codeword by its support $A\\subseteq[n]=\\{1,\\dots,n\\}$. A code of size $M$ has $M$ pairwise disjoint information classes of supports, with every support of size $w$.",
+      "id": "supports-and-weight",
+      "lean_fragment": "(classes : Fin m → Finset (Finset (Fin n))) : Prop :=\n  0 < m ∧\n  (∀ i (support : Finset (Fin n)), support ∈ classes i → support.card = w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every set $T\\subseteq[n]$ of size $t$, each class contains a support disjoint from $T$.",
+      "id": "cooling",
+      "lean_fragment": "(∀ i (hot : Finset (Fin n)), hot.card = t →\n    ∃ support ∈ classes i, Disjoint support hot)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Supports in distinct classes must have Hamming distance at least $2(w-2)+1$. For supports $A,B$ of weight $w$, the distance is $2w-2|A\\cap B|$, so this last condition is equivalent to $|A\\cap B|\\le 1$.",
+      "id": "cross-class-distance",
+      "lean_fragment": "(∀ i j, i ≠ j → ∀ support ∈ classes i, ∀ other ∈ classes j,\n    (support ∩ other).card ≤ 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Construct optimal binary $(n,t,w,w-2)$ constant-power error-correcting cooling codes throughout the parameter range below. Give a construction of the information classes, determine the number $M$ of classes it produces,",
+      "id": "construction-and-attainment",
+      "lean_fragment": "∃ (size : ℕ → ℕ → ℕ → ℕ)\n    (construct : (n t w : ℕ) → Fin (size n t w) → Finset (Finset (Fin n)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and prove that every code at the same parameters has at most $M$ classes. This certifies that $M=C'(n,t,w,w-2)$, the maximum number of information classes.",
+      "id": "global-optimality",
+      "lean_fragment": "CPECCIntermediateRange.IsCode t w (construct n t w) ∧\n        (∀ (m : ℕ) (other : Fin m → Finset (Finset (Fin n))),\n          CPECCIntermediateRange.IsCode t w other → m ≤ size n t w)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b5b799e0a0e51a897db834733c4c07c2e712fa43",
+  "reading": {
+    "en": {
+      "contribution": "Give an explicit construction and its number of information classes for every allowed parameter triple. The Lean target certifies that the constructed family is feasible and that every competing code at the same parameters has at most that many classes.",
+      "credit": "Shuangqing Liu, Qianfei Zhang, Shikang Yu, Menglong Zhang and Lijun Ji posed the second construction task in their November 2026 preprint and proved the general upper bound in Theorem Four dot Six. Trureturing contributors formalized how to construct a feasible code given a suitable block packing.",
+      "motivation": "Cooling codes let each information class avoid any prescribed set of hot coordinates. Constant weight maintains the power constraint, and separation between classes lets the receiver correct a number of errors two below the weight. The question asks how many classes can be achieved throughout the intermediate cooling range.",
+      "statement": "Construct optimal binary $(n,t,w,w-2)$ constant-power error-correcting cooling codes throughout the parameter range below. Give a construction of the information classes, determine the number $M$ of classes it produces, and prove that every code at the same parameters has at most $M$ classes. This certifies that $M=C'(n,t,w,w-2)$, the maximum number of information classes.\n\nTheorem Four dot Six gives the following upper bound, with the floor recording that the optimum is an integer.\n\n$$\nC'(n,t,w,w-2)\\le\\left\\lfloor\\frac{n(n-1)}{2\\bigl((2w-3)(t+1)+z_{w-1}(t+1)\\bigr)}\\right\\rfloor.\n$$\n\nFor $d\\ge 3$ and $x\\in\\mathbb Z_{\\ge 0}$, the function in the denominator is given by\n\n$$\nz_d(x)=\\min_{\\substack{p\\in\\mathbb Z_{\\ge 0}\\\\y\\in[p(d-1),pd]\\cap\\mathbb Z}}|x-y|.\n$$",
+      "title": "Optimal constant-power error-correcting cooling codes in the intermediate cooling range"
+    },
+    "zh": {
+      "contribution": "对范围内每组参数给出明确的码构造及其信息类数。Lean 目标验证构造出的码满足条件，并验证同一组参数下任意可行码的类数至多为该构造的类数。",
+      "credit": "Shuangqing Liu、Qianfei Zhang、Shikang Yu、Menglong Zhang 和 Lijun Ji 在二零二六年十一月的预印本中提出第二项构造任务，并在定理四点六证明通用上界。Trureturing 贡献者形式化了从给定适用区组填充构造可行码的方法。",
+      "motivation": "冷却码要求每个信息类都能避开任意指定的一组高温坐标。恒定重量控制功耗，信息类之间的距离保证可以纠正比重量少二的错误数。本题要求确定中间冷却参数区间内可达到的最大信息类数。",
+      "statement": "对下列参数范围内的二元 $(n,t,w,w-2)$ 恒功率纠错冷却码，给出达到最优规模的构造。请写出信息类的构造，确定所得的类数 $M$，并证明同一组参数下的任意码至多有 $M$ 个信息类。这就证明了 $M=C'(n,t,w,w-2)$，即信息类数的最大值。\n\n定理四点六给出如下上界。由于最大类数为整数，可以对原上界向下取整。\n\n$$\nC'(n,t,w,w-2)\\le\\left\\lfloor\\frac{n(n-1)}{2\\bigl((2w-3)(t+1)+z_{w-1}(t+1)\\bigr)}\\right\\rfloor.\n$$\n\n对 $d\\ge 3$ 及 $x\\in\\mathbb Z_{\\ge 0}$，分母中的函数定义为\n\n$$\nz_d(x)=\\min_{\\substack{p\\in\\mathbb Z_{\\ge 0}\\\\y\\in[p(d-1),pd]\\cap\\mathbb Z}}|x-y|.\n$$",
+      "title": "中间冷却参数区间的最优恒功率纠错冷却码"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-180209-DDEA-OptimalCoolingCodesInTheIntermediateRange",
+  "review_scope": {
+    "boundary_cases": "The lower cooling and length bounds are inclusive. The upper cooling threshold is excluded. At weight eight the cooling parameter can range from five through eight and the first permitted length is their sum.",
+    "correspondence": {
+      "conclusion": "For every allowed triple the two witnesses supply a feasible family and its class count, and all competing families have at most that count. The written answer gives the construction and count explicitly.",
+      "correspondence": "Binary words map to their supports bijectively. Lean uses their cardinality for weight, finite-set disjointness for avoiding hot coordinates and a one-point intersection bound for cross-class separation.",
+      "definitions": "Definition Two dot One and the support correspondence on pages three and four define the code classes, their constant weight and their cooling and distance properties. The optimum is the maximum number of classes.",
+      "hypotheses": "The weight is at least eight, the cooling parameter starts at the weight minus three and is strictly below the stated threshold, and the ambient length is at least the sum of the cooling parameter and weight.",
+      "reviewer": "site-review-6HCuEyla8JHBx9_DiJOGze7dDGRHc_I-RiGNoKUlGHA",
+      "scope": "The target covers the second task across the full length domain of the definition. The optimum is taken over actual feasible codes. The published upper bound is background, and a proof of attainment at that specific bound would suffice where applicable.",
+      "source_statement": "The second construction task in Section Five, on printed and PDF page seventeen, asks for optimal binary constant-power error-correcting cooling codes in the stated intermediate range."
+    },
+    "dependencies": "Section Five supplies the task, and Definition Two dot One supplies the code domain and axioms. Theorem Four dot Six gives the contextual upper bound. The frozen Lean target defines its code predicate locally with finite-set operations in Mathlib.",
+    "domains": "Lengths, weights and cooling parameters are positive on the stated domain. The code uses finite sets of supports on the length-indexed coordinates and a positive finite set of class indices.",
+    "nonvacuity": "At weight eight, cooling parameter five and length thirteen the range is inhabited. More generally, using all weight-sized supports in one class gives a feasible code whenever the length is at least the sum of the weight and cooling parameter.",
+    "preparer": "site-publication-b5b799e0a0e51a897db834733c4c07c2e712fa43",
+    "reviewer": "site-review-6HCuEyla8JHBx9_DiJOGze7dDGRHc_I-RiGNoKUlGHA",
+    "source_sha256": "51e2c1c1dd00bfef73482feac0e206e6b8f0355d3285e53f3dc149261da989ac",
+    "target_digest": "90f6d9f92ae6314e5a50cf7f6e97689c9406c365deee527b007c36df2db86e23"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shuangqing Liu",
+      "Qianfei Zhang",
+      "Shikang Yu",
+      "Menglong Zhang",
+      "Lijun Ji"
+    ],
+    "locator": "Section Five, Concluding remarks, printed and PDF page seventeen, the final two lines. The second construction task begins with “Another interesting task” and follows the discussion of Theorem Four dot Fourteen.",
+    "path": "README.md",
+    "prior_credit": "Liu, Zhang, Yu, Zhang and Ji pose the construction task and prove the general upper bound in Theorem Four dot Six. Trureturing contributors formalize a feasible construction from a supplied block packing, giving one information class per block.",
+    "revision": "b5b799e0a0e51a897db834733c4c07c2e712fa43",
+    "sha256": "51e2c1c1dd00bfef73482feac0e206e6b8f0355d3285e53f3dc149261da989ac"
+  },
+  "source_digest": "51e2c1c1dd00bfef73482feac0e206e6b8f0355d3285e53f3dc149261da989ac",
+  "sources": {
+    "README.md": {
+      "sha256": "51e2c1c1dd00bfef73482feac0e206e6b8f0355d3285e53f3dc149261da989ac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef CPECCIntermediateRange.IsCode {n m : ℕ} (t w : ℕ)\n    (classes : Fin m → Finset (Finset (Fin n))) : Prop :=\n  0 < m ∧\n  (∀ i (support : Finset (Fin n)), support ∈ classes i → support.card = w) ∧\n  (∀ i (hot : Finset (Fin n)), hot.card = t →\n    ∃ support ∈ classes i, Disjoint support hot) ∧\n  (∀ i j, i ≠ j → ∀ support ∈ classes i, ∀ other ∈ classes j,\n    (support ∩ other).card ≤ 1)\n\ndef wishpool_target_prop : Prop :=\n  ∃ (size : ℕ → ℕ → ℕ → ℕ)\n    (construct : (n t w : ℕ) → Fin (size n t w) → Finset (Finset (Fin n))),\n    ∀ (n t w : ℕ), 8 ≤ w → w - 3 ≤ t →\n      t < (w - 3) * ((w - 2) / 3) - 1 → t + w ≤ n →\n      CPECCIntermediateRange.IsCode t w (construct n t w) ∧\n        (∀ (m : ℕ) (other : Fin m → Finset (Finset (Fin n))),\n          CPECCIntermediateRange.IsCode t w other → m ≤ size n t w)\n",
+    "state": "preparing",
+    "target_digest": "90f6d9f92ae6314e5a50cf7f6e97689c9406c365deee527b007c36df2db86e23"
+  },
+  "target_id": "proposition"
+}

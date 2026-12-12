@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Weight eight and the lower cooling endpoint are included. The upper cooling endpoint is strict and the length may equal the sum of the cooling parameter and weight.",
+      "clause": "parameter-domain",
+      "conclusion": "Each triple in the range receives both a feasible constructed family and a bound on the number of classes in every competing family.",
+      "definitions": "The division by three in the natural numbers is the floor of the nonnegative quotient. The error parameter is fixed by the weight, as specialized in the cross-class clause.",
+      "dependencies": "The chain of implications uses elementary arithmetic on natural numbers. In this range all source subtractions have nonnegative results, so truncation preserves the inequalities.",
+      "hypotheses": "The second task supplies the minimum weight and both cooling endpoints. Definition Two dot One supplies the inclusive length lower bound and positivity.",
+      "nonvacuity": "At weight eight the cooling parameter ranges from five through eight, and each choice allows the length to equal the sum of the cooling parameter and weight.",
+      "quantifiers": "Every natural triple of length, cooling parameter and weight is checked against the four implications, with the same order of parameters as in the source.",
+      "scope_and_credit": "The parameter range comes from the second task of Liu, Zhang, Yu, Zhang and Ji on page seventeen, with the length domain from their definition on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinates numbered from zero in Lean relabel the paper’s coordinates numbered from one. The maximum is positive, so ignoring a competitor with zero classes leaves it unchanged.",
+      "clause": "supports-and-weight",
+      "conclusion": "The indexed family has a positive class count, and every codeword in its union has the required constant weight. Pairwise disjointness of the classes follows from the cross-class clause.",
+      "definitions": "A support is a finite subset of the length-indexed coordinates. Its indicator vector is the unique binary word with that support. A finite set of supports gives one information class.",
+      "dependencies": "Finite sets of finite sets represent classes without repetitions within a class. Weight is finite-set cardinality, which equals Hamming weight under the binary support bijection.",
+      "hypotheses": "The prescribed length and weight satisfy the parameter-domain clause wherever the code predicate is used by the target. Membership restricts the weight condition to actual codewords.",
+      "nonvacuity": "At the allowed lengths, taking every support of the prescribed weight as a member of a single information class gives positive size and meets the cooling condition.",
+      "quantifiers": "For each index among the positive number of classes, every support belonging to that class has cardinality equal to the prescribed weight.",
+      "scope_and_credit": "This is the support representation and constant-power property from Definition Two dot One and the discussion across pages three and four of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length equal to weight plus the cooling parameter, the complement of each hot set has exactly the prescribed weight and is the only possible avoiding support for that hot set.",
+      "clause": "cooling",
+      "conclusion": "A binary word from the relevant class can be transmitted without using any of the specified hot coordinates, as required by Property A.",
+      "definitions": "The hot set is a finite subset of the same ambient coordinates as the supports. Finite-set disjointness expresses that their intersection is empty.",
+      "dependencies": "The comparison uses the support correspondence and the ambient length hypothesis. Swapping the order of the two universal quantifiers leaves the dependent existence requirement unchanged.",
+      "hypotheses": "The cooling implication applies to hot sets whose cardinality equals the cooling parameter, and the final support must belong to the class being tested.",
+      "nonvacuity": "The permitted length is at least the cooling parameter plus the weight. Hot sets of the prescribed size exist, and their complements have room for a support of the required weight.",
+      "quantifiers": "The condition is universal over information classes and hot sets of the given cardinality. The disjoint support is chosen after both the class and the hot set are given.",
+      "scope_and_credit": "This is Property A of Definition Two dot One, also given for supports in the first part of the set-theoretic representation on page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-point intersection gives distance twice the weight minus two and meets the threshold. A two-point intersection gives distance twice the weight minus four and fails it.",
+      "clause": "cross-class-distance",
+      "conclusion": "The required distance is equivalent to an intersection of size at most one. A support cannot occur in both classes because its intersection with itself has the prescribed weight, at least eight.",
+      "definitions": "Binary Hamming distance is the cardinality of the symmetric difference. For equal-weight supports it is twice their weight minus twice the size of their intersection.",
+      "dependencies": "This equivalence uses the fixed weight clause and integrality of the intersection size. It also yields the pairwise disjoint class property in Definition Two dot One.",
+      "hypotheses": "Both words have the prescribed weight by the weight clause, and the specialized error parameter is two less than the weight. The condition only compares distinct classes.",
+      "nonvacuity": "Different classes are compared when there are at least two of them. For a single class the condition imposes no extra pair constraint, as in the source definition.",
+      "quantifiers": "All pairs of distinct class indices and all pairs of supports from those two classes are covered. Symmetry makes this equivalent to the paper’s ordered-index convention.",
+      "scope_and_credit": "The distance requirement is Property C of Definition Two dot One, specialized to the error parameter of the second task in Section Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length equal to weight plus the cooling parameter is included. At excluded triples, neither feasibility nor the optimality bound is required.",
+      "clause": "construction-and-attainment",
+      "conclusion": "The first conjunct for each admissible triple requires the class family furnished by the function to satisfy the code conditions at the witnessed number of classes.",
+      "definitions": "The size value is the number of information classes and gives the type of class indices. The construction function returns the set of weight-constrained supports assigned to each class.",
+      "dependencies": "The certificate uses the local code predicate for feasibility and the subsequent bound for optimality. The written answer also gives the actual construction and resulting class count.",
+      "hypotheses": "Feasibility applies throughout the four inequalities in the target. The functions are total on natural triples and can take arbitrary admissible types of values off the stated range.",
+      "nonvacuity": "Legal triples exist at the minimum weight, and the witnessed family must have positive size and contain an avoiding support in each class for every specified hot set.",
+      "quantifiers": "There is one size function and an associated family of classes depending on length, cooling parameter and weight. For every admissible triple the following conjunction certifies these witnesses.",
+      "scope_and_credit": "The construction request belongs to the five original authors. The registered Trureturing block construction supplies feasible codes from given blocks and carries separate partial-result credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No extra parity, divisibility or length restriction is imposed on competitors. A zero-class family cannot exceed the size of the positive constructed family.",
+      "clause": "global-optimality",
+      "conclusion": "The constructed size is at least the class count of every competitor and is itself realized, so it equals the paper’s maximum at those parameters.",
+      "definitions": "The optimum is the greatest number of information classes of any feasible code. The first conjunct attains the candidate count, and the second conjunct makes it an upper bound.",
+      "dependencies": "The bound is an obligation of the witness, expressed intrinsically by the restriction on competitors. The published edge-count inequality gives context for establishing optimality.",
+      "hypotheses": "Every competitor must satisfy the same code predicate, with the full ambient set of hot coordinates and with pairwise intersection control between classes. The triple satisfies the domain clause.",
+      "nonvacuity": "Feasibility is asserted before comparing with competitors. The constructed family itself belongs to the collection whose class counts are bounded.",
+      "quantifiers": "The bound ranges over every natural class count and every family of that size for the same length, cooling parameter and weight as the constructed family.",
+      "scope_and_credit": "The maximum is defined by the original authors on page four and requested on page seventeen. Their Theorem Four dot Six gives a general upper bound, while the source asks for an optimal construction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5208efb9e56da5e4147ed5d5e69a62e0047054e34d6a3b9b82d7055bbb48a451",
+  "repository": "lean4human/L4H-20261212-180209-DDEA-OptimalCoolingCodesInTheIntermediateRange",
+  "reviewer_operation": "site-review-6HCuEyla8JHBx9_DiJOGze7dDGRHc_I-RiGNoKUlGHA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Five explicitly poses the second construction task on page seventeen. Definition Two dot One and the support characterization on pages three and four determine the ambient domain, code conditions and objective. The six clause rows check the complete admissible range, support representation and weight, cooling, cross-class separation, construction and global optimality. The frozen proposition certifies feasibility and optimality of the witnessed family. The written task also calls for the construction and resulting class count in the answer. Theorem Four dot Six provides context for an upper-bound argument.",
+  "source_digest": "51e2c1c1dd00bfef73482feac0e206e6b8f0355d3285e53f3dc149261da989ac",
+  "target_id": "proposition"
+}
