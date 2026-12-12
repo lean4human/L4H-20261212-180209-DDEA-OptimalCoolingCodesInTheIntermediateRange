@@ -24,6 +24,30 @@
           "value": "最优构造将确定在给定冷却参数区间内，每种码长可以传送的信息类数上限，同时避开任意指定的高温坐标并满足纠错要求。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower cooling and length bounds are inclusive. The upper cooling threshold is excluded. At weight eight the cooling parameter can range from five through eight and the first permitted length is their sum.",
+        "correspondence": {
+          "conclusion": "For every allowed triple the two witnesses supply a feasible family and its class count, and all competing families have at most that count. The written answer gives the construction and count explicitly.",
+          "correspondence": "Binary words map to their supports bijectively. Lean uses their cardinality for weight, finite-set disjointness for avoiding hot coordinates and a one-point intersection bound for cross-class separation.",
+          "definitions": "Definition Two dot One and the support correspondence on pages three and four define the code classes, their constant weight and their cooling and distance properties. The optimum is the maximum number of classes.",
+          "hypotheses": "The weight is at least eight, the cooling parameter starts at the weight minus three and is strictly below the stated threshold, and the ambient length is at least the sum of the cooling parameter and weight.",
+          "reviewer": "site-review-6HCuEyla8JHBx9_DiJOGze7dDGRHc_I-RiGNoKUlGHA",
+          "scope": "The target covers the second task across the full length domain of the definition. The optimum is taken over actual feasible codes. The published upper bound is background, and a proof of attainment at that specific bound would suffice where applicable.",
+          "source_statement": "The second construction task in Section Five, on printed and PDF page seventeen, asks for optimal binary constant-power error-correcting cooling codes in the stated intermediate range."
+        },
+        "dependencies": "Section Five supplies the task, and Definition Two dot One supplies the code domain and axioms. Theorem Four dot Six gives the contextual upper bound. The frozen Lean target defines its code predicate locally with finite-set operations in Mathlib.",
+        "domains": "Lengths, weights and cooling parameters are positive on the stated domain. The code uses finite sets of supports on the length-indexed coordinates and a positive finite set of class indices.",
+        "evidence": {
+          "audit_sha256": "dc924cfc7d381845aedf3d4194b79db3d3bf03da68e2fd185db03d4a6d414ae8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5208efb9e56da5e4147ed5d5e69a62e0047054e34d6a3b9b82d7055bbb48a451"
+        },
+        "nonvacuity": "At weight eight, cooling parameter five and length thirteen the range is inhabited. More generally, using all weight-sized supports in one class gives a feasible code whenever the length is at least the sum of the weight and cooling parameter.",
+        "preparer": "site-publication-b5b799e0a0e51a897db834733c4c07c2e712fa43",
+        "reviewer": "site-review-6HCuEyla8JHBx9_DiJOGze7dDGRHc_I-RiGNoKUlGHA",
+        "source_sha256": "51e2c1c1dd00bfef73482feac0e206e6b8f0355d3285e53f3dc149261da989ac",
+        "target_digest": "90f6d9f92ae6314e5a50cf7f6e97689c9406c365deee527b007c36df2db86e23"
+      },
       "source": {
         "authors": [
           "Shuangqing Liu",
@@ -38,7 +62,7 @@
         "revision": "b5b799e0a0e51a897db834733c4c07c2e712fa43",
         "sha256": "51e2c1c1dd00bfef73482feac0e206e6b8f0355d3285e53f3dc149261da989ac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "90f6d9f92ae6314e5a50cf7f6e97689c9406c365deee527b007c36df2db86e23"
     }
   }
