@@ -9,5 +9,37 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-180209-DDEA-OptimalCoolingCodesInTheIntermediateRange",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Construct optimal binary $(n,t,w,w-2)$ constant-power error-correcting cooling codes throughout the parameter range below. Give a construction of the information classes, determine the number $M$ of classes it produces, and prove that every code at the same parameters has at most $M$ classes. This certifies that $M=C'(n,t,w,w-2)$, the maximum number of information classes.\n\nTheorem Four dot Six gives the following upper bound, with the floor recording that the optimum is an integer.\n\n$$\nC'(n,t,w,w-2)\\le\\left\\lfloor\\frac{n(n-1)}{2\\bigl((2w-3)(t+1)+z_{w-1}(t+1)\\bigr)}\\right\\rfloor.\n$$\n\nFor $d\\ge 3$ and $x\\in\\mathbb Z_{\\ge 0}$, the function in the denominator is given by\n\n$$\nz_d(x)=\\min_{\\substack{p\\in\\mathbb Z_{\\ge 0}\\\\y\\in[p(d-1),pd]\\cap\\mathbb Z}}|x-y|.\n$$",
+          "title": "Optimal constant-power error-correcting cooling codes in the intermediate cooling range",
+          "value": "An optimal construction would determine exactly how many information classes can be transmitted for each length in the stated cooling range, while avoiding any prescribed set of hot coordinates and meeting the required error correction."
+        },
+        "zh": {
+          "statement": "对下列参数范围内的二元 $(n,t,w,w-2)$ 恒功率纠错冷却码，给出达到最优规模的构造。请写出信息类的构造，确定所得的类数 $M$，并证明同一组参数下的任意码至多有 $M$ 个信息类。这就证明了 $M=C'(n,t,w,w-2)$，即信息类数的最大值。\n\n定理四点六给出如下上界。由于最大类数为整数，可以对原上界向下取整。\n\n$$\nC'(n,t,w,w-2)\\le\\left\\lfloor\\frac{n(n-1)}{2\\bigl((2w-3)(t+1)+z_{w-1}(t+1)\\bigr)}\\right\\rfloor.\n$$\n\n对 $d\\ge 3$ 及 $x\\in\\mathbb Z_{\\ge 0}$，分母中的函数定义为\n\n$$\nz_d(x)=\\min_{\\substack{p\\in\\mathbb Z_{\\ge 0}\\\\y\\in[p(d-1),pd]\\cap\\mathbb Z}}|x-y|.\n$$",
+          "title": "中间冷却参数区间的最优恒功率纠错冷却码",
+          "value": "最优构造将确定在给定冷却参数区间内，每种码长可以传送的信息类数上限，同时避开任意指定的高温坐标并满足纠错要求。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shuangqing Liu",
+          "Qianfei Zhang",
+          "Shikang Yu",
+          "Menglong Zhang",
+          "Lijun Ji"
+        ],
+        "locator": "Section Five, Concluding remarks, printed and PDF page seventeen, the final two lines. The second construction task begins with “Another interesting task” and follows the discussion of Theorem Four dot Fourteen.",
+        "path": "README.md",
+        "prior_credit": "Liu, Zhang, Yu, Zhang and Ji pose the construction task and prove the general upper bound in Theorem Four dot Six. Trureturing contributors formalize a feasible construction from a supplied block packing, giving one information class per block.",
+        "revision": "b5b799e0a0e51a897db834733c4c07c2e712fa43",
+        "sha256": "51e2c1c1dd00bfef73482feac0e206e6b8f0355d3285e53f3dc149261da989ac"
+      },
+      "state": "preparing",
+      "target_digest": "90f6d9f92ae6314e5a50cf7f6e97689c9406c365deee527b007c36df2db86e23"
+    }
+  }
 }
